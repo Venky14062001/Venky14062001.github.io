@@ -1,0 +1,165 @@
+---
+import '../styles/global.css';
+import { site } from '../config';
+import { getCollection } from 'astro:content';
+import { visible } from '../lib/util';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+
+const posts = await getCollection('writing', (p) => !p.data.draft);
+const beliefs = await getCollection('beliefs', (b) => visible(b.data.placeholder));
+const nav = [
+  { label: 'Work', href: '/work/' },
+  { label: 'Journey', href: '/journey/' },
+  // Beliefs appears once at least one belief is your own (not a placeholder).
+  ...(beliefs.length ? [{ label: 'Beliefs', href: '/beliefs/' }] : []),
+  // Writing appears in the menu only once a post is published.
+  ...(posts.length ? [{ label: 'Writing', href: '/writing/' }] : []),
+];
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap top">
+      <a class="home" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+      <nav aria-label="Main">
+        {
+          nav.map((n) => (
+            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>
+              {n.label}
+            </a>
+          ))
+        }
+        <button class="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"></path>
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <div class="foot muted">
+        <span>© {year} {site.name}</span>
+        <span>Updated {updated}</span>
+      </div>
+    </footer>
+    <script>
+      document.querySelector('.theme')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+        window.dispatchEvent(new Event('themechange'));
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -999px;
+  }
+  .skip:focus {
+    left: 12px;
+    top: 12px;
+    background: var(--paper);
+    padding: 6px 10px;
+    z-index: 10;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+  .home {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--ink);
+  }
+  nav a[aria-current='page'] {
+    box-shadow: inset 0 -2px 0 var(--signal);
+  }
+  .theme {
+    background: none;
+    border: 0;
+    padding: 4px;
+    color: var(--ink-2);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .theme:hover {
+    color: var(--ink);
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    margin-top: 88px;
+    padding-top: 20px;
+    padding-bottom: 36px;
+    border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 640px) {
+    .top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    nav {
+      gap: 18px;
+    }
+  }
+</style>

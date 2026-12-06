@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkRow from '../../components/WorkRow.astro';
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { title: 'Deployed systems', items: all.filter((w) => w.data.kind === 'system') },
+  { title: 'Papers and preprints', items: all.filter((w) => w.data.kind === 'paper') },
+  { title: 'Other projects', items: all.filter((w) => w.data.kind === 'project') },
+].filter((g) => g.items.length);
+---
+<Base title="Work" description="Deployed systems, papers and projects.">
+  <div class="wrap">
+    <h1 class="page">Work</h1>
+    <p class="intro muted">
+      Most of my work so far ships inside products rather than papers. Systems first, then research.
+    </p>
+    {groups.map((g) => (
+      <section class="section">
+        <h2>{g.title}</h2>
+        {g.items.map((w) => <WorkRow entry={w} />)}
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .page { font-size: 40px; font-weight: 750; letter-spacing: -0.03em; margin-top: 32px; }
+  .intro { max-width: 60ch; margin-top: 14px; font-size: 19px; }
+</style>

@@ -1,0 +1,34 @@
+# Your timeline, oldest first. Shown on the Journey page.
+
+- when: "2018 – 2022"
+  org: "Nanyang Technological University"
+  role: "BEng Mechanical Engineering, First Class Honours"
+  note: "CGPA 4.82 / 5.0. Final-year project on taking pendulum control from simulation to hardware, supervised by Prof. Domenico Campolo."
+  placeholder: true # check the start year
+
+- when: "Undergraduate internship"
+  org: "Botsync"
+  role: "Professional internship"
+  note: "Joined a robotics startup in its early days and worked closely with the founders."
+  placeholder: true
+
+- when: "Final year"
+  org: "Panasonic"
+  role: "Robotics"
+  note: "Robotics work in my final year at NTU."
+  placeholder: true
+
+- when: "Aug 2022"
+  org: "Venti Technologies"
+  role: "Software Engineer, Software Infrastructure"
+  note: "Joined an MIT CSAIL spinoff building autonomous trucks for ports, working on the infrastructure under the autonomy stack."
+
+- when: "2024"
+  org: "Venti Technologies"
+  role: "Localization & Mapping"
+  note: "Moved onto localization. Built GNSS-free localization for container ports and the simulation tooling to test it."
+
+- when: "2026"
+  org: "Venti Technologies"
+  role: "Research Scientist, Localization & Mapping"
+  note: "Working on bringing cameras into localization and mapping, and on research beyond the product."

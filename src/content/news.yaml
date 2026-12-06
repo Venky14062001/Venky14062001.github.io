@@ -1,0 +1,31 @@
+# News, newest first. Add a new item at the top:
+#
+# - date: "2026-12"
+#   text: "Posted [My paper](https://arxiv.org/abs/xxxx.xxxxx) on arXiv."
+#
+# Remove `placeholder: true` once an item is confirmed.
+
+- date: "2026-12"
+  text: "Preprint on adaptive computation for MeanFlow models coming to arXiv."
+  placeholder: true
+
+- date: "2026"
+  text: "Promoted to Research Scientist, Localization & Mapping at Venti Technologies."
+  placeholder: true
+
+- date: "2026"
+  text: "Started bringing camera-based perception into localization and mapping for rail deployments."
+  placeholder: true
+
+- date: "2024"
+  text: "Moved to Venti's Localization & Mapping team."
+  placeholder: true
+
+- date: "2023-12"
+  text: "Posted [Control of a pendulum system: from simulation to reality](https://arxiv.org/abs/2312.04967) on arXiv."
+
+- date: "2022-08"
+  text: "Joined Venti Technologies as a Software Engineer on Software Infrastructure."
+
+- date: "2022"
+  text: "Graduated from NTU with a First Class Honours BEng in Mechanical Engineering."

@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Thumb from './Thumb.astro';
+import Ph from './Ph.astro';
+import { authorsHtml, showPh, visible } from '../lib/util';
+const { entry } = Astro.props as { entry: CollectionEntry<'work'> };
+const d = entry.data;
+const href = d.hasPage && visible(d.placeholder) ? `/work/${entry.id}/` : undefined;
+const meta = [d.org, d.period].filter(Boolean).join(', ');
+---
+<article class:list={['row', { ph: showPh(d.placeholder) }]}>
+  {href ? <a href={href} tabindex="-1" aria-hidden="true"><Thumb image={d.image} seedText={entry.id} /></a> : <Thumb image={d.image} seedText={entry.id} />}
+  <div>
+    <h3>
+      {href ? <a class="title" href={href}>{d.title}</a> : <span>{d.title}</span>}
+      <Ph on={d.placeholder} />
+    </h3>
+    {d.authors && <p class="authors" set:html={authorsHtml(d.authors)} />}
+    <p class="meta">
+      {d.venue ? <em>{d.venue}</em> : meta}
+      {d.status && d.status !== d.venue && <span class="status">{d.status}</span>}
+    </p>
+    <p class="summary">{d.summary}</p>
+    {(d.links.length > 0 || href) && (
+      <p class="links">
+        {href && <a href={href}>Read more</a>}
+        {d.links.map((l) => <a href={l.url}>{l.label}</a>)}
+      </p>
+    )}
+  </div>
+</article>
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 28px;
+    padding: 22px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .row.ph { outline-offset: -1px; }
+  h3 { margin-bottom: 6px; }
+  .title { color: var(--ink); text-decoration: none; }
+  .title:hover { color: var(--accent); }
+  p { margin: 0 0 6px; }
+  .authors, .meta { font-size: 15px; color: var(--ink-2); }
+  .status {
+    margin-left: 10px; font-size: 13px; padding: 2px 8px; border-radius: 3px;
+    color: var(--ink); background: color-mix(in srgb, var(--cell) 55%, transparent);
+  }
+  .summary { max-width: 64ch; }
+  .links { display: flex; gap: 18px; font-size: 15px; margin-top: 8px; }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; gap: 14px; }
+  }
+</style>

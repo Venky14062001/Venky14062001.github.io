@@ -1,0 +1,6 @@
+---
+// Small "Placeholder" tag, shown only while site.showPlaceholders is true.
+import { showPh } from '../lib/util';
+const { on } = Astro.props as { on?: boolean };
+---
+{showPh(on) && <span class="ph-tag">Placeholder</span>}

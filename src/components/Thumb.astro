@@ -1,0 +1,46 @@
+---
+// A project image, or an occupancy-grid pattern unique to each project
+// until you add a real image or GIF.
+import { hash } from '../lib/util';
+import { site } from '../config';
+interface Props { image?: string; seedText: string; alt?: string; tall?: boolean }
+const { image, seedText, alt = '', tall = false } = Astro.props;
+const cols = 24, rows = tall ? 12 : 15;
+let s = hash(seedText) || 1;
+const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const cells: { x: number; y: number }[] = [];
+// Blocks of occupied cells, like containers or buildings seen from above.
+for (let k = 0; k < 9; k++) {
+  const x0 = Math.floor(rnd() * cols), y0 = Math.floor(rnd() * rows);
+  const w = 2 + Math.floor(rnd() * 5), h = 1 + Math.floor(rnd() * 3);
+  for (let y = y0; y < Math.min(rows, y0 + h); y++)
+    for (let x = x0; x < Math.min(cols, x0 + w); x++) if (rnd() > 0.12) cells.push({ x, y });
+}
+---
+<div class:list={['thumb', { tall }]}>
+  {image ? (
+    <img src={image} alt={alt} loading="lazy" />
+  ) : (
+    <svg viewBox={`0 0 ${cols} ${rows}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {cells.map((c) => <rect x={c.x + 0.08} y={c.y + 0.08} width="0.84" height="0.84" />)}
+    </svg>
+  )}
+  {!image && site.showPlaceholders && <span class="add">Add image</span>}
+</div>
+<style>
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: color-mix(in srgb, var(--cell) 30%, transparent);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .thumb.tall { aspect-ratio: 2 / 1; }
+  svg { width: 100%; height: 100%; display: block; }
+  rect { fill: var(--cell); }
+  img { width: 100%; height: 100%; object-fit: cover; }
+  .add {
+    position: absolute; right: 8px; bottom: 6px;
+    font-size: 12px; color: var(--ink-2);
+  }
+</style>

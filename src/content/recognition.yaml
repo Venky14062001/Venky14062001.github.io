@@ -1,0 +1,12 @@
+# Short quotes from recognition letters. Shown on the Journey page.
+# Only add a quote with the writer's permission, and keep it to one or two sentences.
+
+- quote: "One or two sentences from a recognition letter go here."
+  name: "Name of writer"
+  title: "Role, Venti Technologies"
+  placeholder: true
+
+- quote: "A second short quote, ideally about a different side of your work."
+  name: "Name of writer"
+  title: "Role, Venti Technologies"
+  placeholder: true

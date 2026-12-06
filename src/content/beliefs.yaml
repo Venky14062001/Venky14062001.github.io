@@ -1,0 +1,26 @@
+# What you believe about your field. These are drafts to react to.
+# Rewrite them in your own words; delete any you don't hold.
+
+- claim: "Localization is the quiet foundation of autonomy."
+  detail: "Every planner and controller downstream inherits its errors. When it works nobody notices; when it fails, nothing else matters."
+  placeholder: true
+
+- claim: "Deployment is the best teacher."
+  detail: "A container yard at 3 a.m. in heavy rain shows you failure modes that no benchmark contains. I want my research to start from problems like those."
+  placeholder: true
+
+- claim: "Maps should be living things."
+  detail: "A map surveyed once and frozen is already wrong. The interesting question is how a machine builds, keeps and repairs its own model of the world."
+  placeholder: true
+
+- claim: "Classical estimation and learning are complements."
+  detail: "Probabilistic filters give you honest uncertainty; learned perception gives you rich features. The frontier is fusing them without losing either."
+  placeholder: true
+
+- claim: "Simulation earns trust only when it reproduces your real failures."
+  detail: "A simulator that only shows success is a demo. I build test infrastructure to break things before the field does."
+  placeholder: true
+
+- claim: "The rarest people can both do the research and ship it."
+  detail: "I want to be one of them, and to build teams of them."
+  placeholder: true

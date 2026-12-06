@@ -1,0 +1,11 @@
+---
+import { site } from '../config';
+const links = site.links.filter((l) => l.url || site.showPlaceholders);
+---
+<p class="links">
+  {links.map((l) => (l.url ? <a href={l.url}>{l.label}</a> : <span class="todo" title="Add this link in src/config.ts">{l.label}</span>))}
+</p>
+<style>
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; }
+  .todo { color: var(--ink-2); text-decoration: underline dashed var(--signal); text-underline-offset: 4px; cursor: help; }
+</style>

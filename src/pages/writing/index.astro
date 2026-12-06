@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('writing', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title="Writing">
+  <div class="wrap">
+    <h1 class="page">Writing</h1>
+    <ul>
+      {posts.map((p) => (
+        <li>
+          <span class="muted num">{fmt(p.data.date)}</span>
+          <div><a href={`/writing/${p.id}/`}>{p.data.title}</a><p class="muted">{p.data.summary}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+<style>
+  .page { font-size: 40px; font-weight: 750; letter-spacing: -0.03em; margin: 32px 0 32px; }
+  ul { list-style: none; padding: 0; max-width: 800px; }
+  li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; padding: 16px 0; border-top: 1px solid var(--rule); }
+  a { font-size: 19px; font-weight: 600; }
+  p { margin: 4px 0 0; }
+</style>
